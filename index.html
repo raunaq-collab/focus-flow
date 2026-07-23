@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Flow</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus Flow</h1>
+      <div class="streak" id="streak">🔥 0 day streak</div>
+    </header>
+
+    <main>
+      <section class="timer-card">
+        <div class="mode-switch" id="modeSwitch">
+          <button class="mode-btn active" data-mode="focus" data-mins="25">Focus</button>
+          <button class="mode-btn" data-mode="short" data-mins="5">Short Break</button>
+          <button class="mode-btn" data-mode="long" data-mins="15">Long Break</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+            <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="100"></circle>
+          </svg>
+          <div class="time-display" id="timeDisplay">25:00</div>
+        </div>
+
+        <div class="controls">
+          <button id="startPauseBtn" class="primary-btn">Start</button>
+          <button id="resetBtn" class="ghost-btn">Reset</button>
+        </div>
+
+        <div class="session-count" id="sessionCount">0 focus sessions completed today</div>
+      </section>
+
+      <section class="tasks-card">
+        <h2>Tasks</h2>
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off" />
+          <button type="submit" class="primary-btn small">Add</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+        <p class="empty-state" id="emptyState">No tasks yet — add one to get started.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
